@@ -13,6 +13,8 @@ no_wealth,score_num,268,88,0.709,0.578,0.87,0.001,10 measures left out
 no_wealth_controls,score_num,268,88,0.693,0.563,0.854,0.0006,
 no_vat,score_num,250,97,0.798,0.664,0.96,0.0167,28 measures left out
 no_vat_controls,score_num,250,97,0.803,0.666,0.967,0.0207,
+stratified_tax,score_num,278,98,0.733,0.6,0.895,0.0023,separate baseline hazard for each tax
+stratified_tax_controls,score_num,278,98,0.72,0.589,0.88,0.0013,controls except income tax (absorbed by strata)
 cl_tax,score_num,278,98,0.765,0.635,0.921,0.0046,7 clusters
 cl_tax_controls,score_num,278,98,0.777,0.608,0.991,0.0424,7 clusters
 cl_family,score_num,278,98,0.765,0.614,0.953,0.017,41 clusters

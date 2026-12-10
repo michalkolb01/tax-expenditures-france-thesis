@@ -28,7 +28,7 @@ Tick items as they are done; each code change is committed separately.
 - [x] Log-rank tests (update p = 0.030 / 0.003 / 0.064)
 - [x] Censored exits by score (appendix table) after recode
 - [x] Optional: discrete-time logit with year terms; censoring the 6 frozen-date measures
-- [ ] Control "income tax": supervisor's comment "rerun with new taxes" — decide which tax variables enter the model
+- [x] Control "income tax": kept in the main model; tax handled by stratification and leave-one-tax-out checks
 - [x] **Results table**: one column per check (main, controls, categories, 0–1 vs 2–3, without pre-report 13, without wealth tax, without VAT, clustered SEs, interaction)
 - [x] Redraw figures with new counts (KM curves, endings per year: note says 137 terminations)
 
@@ -45,10 +45,15 @@ Tick items as they are done; each code change is committed separately.
 | SEs clustered by inventory family (41) | 0.765 | 0.614–0.953 | 0.017 |
 | SEs clustered by tax (7) | 0.765 | 0.635–0.921 | 0.005 |
 | Frozen endings censored | 0.756 | 0.624–0.916 | 0.004 |
+| Stratified by tax (own baseline per tax) | 0.733 | 0.600–0.895 | 0.002 |
+| Stratified by tax, with controls | 0.720 | 0.589–0.880 | 0.001 |
 | Discrete-time logit (odds ratio) | 0.760 | 0.620–0.932 | 0.008 |
 | 2011–2014 | 0.623 | 0.437–0.889 | 0.009 |
 | 2015–2026 | 0.839 | 0.671–1.048 | 0.12 |
 | Interaction score × 2015+ (ratio) | 1.345 | 0.884–2.047 | 0.17 |
+
+Leave one tax out (`robustness_leave_one_tax_out.csv`): HR 0.71–0.81; significant except without income tax (136 measures, HR 0.81, p 0.10); income tax only 0.71, p 0.019.
+Decisions (10 Dec): main model keeps the income-tax dummy; stratified-by-tax model in the results table; leave-one-out in the appendix; clustered SEs reported by inventory family (41 groups), tax (7 groups) in a footnote.
 
 Categories (ref. score 0): score 1 0.90 (p 0.66), score 2 0.41 (p 0.017), score 3 0.51 (p 0.025).
 Scores 2–3 vs 0–1: 0.49 (0.31–0.78), p 0.003; with controls 0.48, p 0.002.

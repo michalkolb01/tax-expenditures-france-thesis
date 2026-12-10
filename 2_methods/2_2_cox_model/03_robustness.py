@@ -14,6 +14,9 @@ Checks (scored measures; Cox, lifelines CoxPHFitter, Efron ties unless stated)
     no_vat          without VAT measures
     cl_tax          standard errors clustered by tax
     cl_family       standard errors clustered by inventory family (first two digits of the code)
+    stratified_tax  Cox stratified by tax (each tax has its own baseline hazard)
+    leave-one-out   main model re-estimated leaving out each tax in turn
+                    (tables/robustness_leave_one_tax_out.csv)
     interaction     score x years from 2015 (episodes split at the end of 2014;
                     lifelines CoxTimeVaryingFitter, Breslow ties)
     periods         separate models 2011-2014 and 2015-2026
@@ -121,6 +124,20 @@ def main():
     s = c[c["tax"] != "VAT"]
     R.append(row("no_vat", fit(s, ["score_num"]), "score_num", s, f"{int((c['tax'] == 'VAT').sum())} measures left out"))
     R.append(row("no_vat_controls", fit(s, ["score_num"] + CONTROLS), "score_num", s))
+    f = fit(c, ["score_num"], extra=["tax"], strata=["tax"])
+    R.append(row("stratified_tax", f, "score_num", c, "separate baseline hazard for each tax"))
+    f = fit(c, ["score_num"] + [x for x in CONTROLS if x != "income_tax"], extra=["tax"], strata=["tax"])
+    R.append(row("stratified_tax_controls", f, "score_num", c, "controls except income tax (absorbed by strata)"))
+    LOO = []
+    for t in sorted(c["tax"].unique()):
+        s_ = c[c["tax"] != t]
+        LOO.append({**row(f"without {t}", fit(s_, ["score_num"]), "score_num", s_), "left_out": t,
+                    "left_out_N": int((c["tax"] == t).sum())})
+    s_ = c[c["tax"] == "income tax"]
+    LOO.append({**row("income tax only", fit(s_, ["score_num"]), "score_num", s_), "left_out": "all but income tax",
+                "left_out_N": int((c["tax"] != "income tax").sum())})
+    pd.DataFrame(LOO).to_csv(TAB / "robustness_leave_one_tax_out.csv", index=False)
+    print(pd.DataFrame(LOO).to_string(index=False))
     for g, lab in [("tax", "cl_tax"), ("family", "cl_family")]:
         n = c[g].nunique()
         R.append(row(lab, fit(c, ["score_num"], extra=[g], cluster_col=g), "score_num", c, f"{n} clusters"))

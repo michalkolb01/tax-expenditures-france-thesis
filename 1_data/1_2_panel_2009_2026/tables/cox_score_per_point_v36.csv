@@ -1,0 +1,7 @@
+model,dummy_2011_end,N,events,HR,CI_low,CI_high,p,dummy_HR,dummy_p
+main,False,278,98,0.765,0.634,0.922,0.005,,
+main,True,278,98,0.765,0.633,0.925,0.0056,4.77,0.0
+"main, scope-change exits removed",False,270,98,0.767,0.636,0.926,0.0057,,
+main without measures ending in 2011,False,271,91,0.76,0.626,0.924,0.0057,,
+chapter rule,False,282,95,0.785,0.65,0.949,0.0122,,
+chapter rule,True,282,95,0.785,0.649,0.949,0.0126,3.687,0.0009

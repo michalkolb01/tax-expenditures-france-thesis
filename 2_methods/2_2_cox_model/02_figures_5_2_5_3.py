@@ -28,7 +28,7 @@ from matplotlib.ticker import MaxNLocator, NullLocator, ScalarFormatter  # noqa:
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(next(p for p in Path(__file__).resolve().parents if (p / "src" / "config.py").exists()) / "src"))
 from config import INTERMEDIATE  # noqa: E402
-from thesis_style import PALETTE, figsize, save_figure, use_thesis_style  # noqa: E402
+from thesis_style import SCORE_COLORS, PALETTE, figsize, save_figure, use_thesis_style  # noqa: E402
 
 TAB = HERE / "tables"
 ORDER = ["0", "1", "2", "3", "not scored"]
@@ -65,7 +65,8 @@ def fig5_3(d):
     t = pd.crosstab(ev["event_year"], ev["group"]).reindex(index=range(2011, 2027), columns=ORDER, fill_value=0)
     fig, ax = plt.subplots(figsize=figsize(1.0))
     bottom = np.zeros(len(t))
-    for g, col in zip(ORDER, PALETTE):
+    for g in ORDER:
+        col = SCORE_COLORS[g]
         ax.bar(t.index, t[g], bottom=bottom, color=col, edgecolor="white", linewidth=0.4,
                width=0.8, label=LABEL[g])
         bottom += t[g].values

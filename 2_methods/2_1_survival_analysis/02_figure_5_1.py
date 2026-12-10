@@ -20,7 +20,7 @@ from lifelines import KaplanMeierFitter  # noqa: E402
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(next(p for p in HERE.parents if (p / "src" / "config.py").exists()) / "src"))
 from config import INTERMEDIATE  # noqa: E402
-from thesis_style import LINESTYLES, PALETTE, figsize, save_figure, use_thesis_style  # noqa: E402
+from thesis_style import LINESTYLES, SCORE_COLORS, figsize, save_figure, use_thesis_style  # noqa: E402
 
 ORDER = ["0", "1", "2", "3", "not scored"]
 LABEL = {"0": "Score 0", "1": "Score 1", "2": "Score 2", "3": "Score 3", "not scored": "Not scored"}
@@ -32,11 +32,12 @@ def main():
     d = pd.read_csv(INTERMEDIATE / "termination_dataset_v36.csv", dtype={"code": str, "score": str})
     d["group"] = d["group"].astype(str)
     fig, ax = plt.subplots(figsize=figsize(1.0))
-    for g, col, ls in zip(ORDER, PALETTE, LINESTYLES):
+    for g, ls in zip(ORDER, LINESTYLES):
+        col = SCORE_COLORS[g]
         s = d[d["group"] == g]
         sf = KaplanMeierFitter().fit(s["duration"], event_observed=s["event"]).survival_function_.iloc[:, 0]
         ax.step(sf.index + ORIGIN, sf.values, where="post", color=col, linestyle=ls, linewidth=1.8,
-                label=f"{LABEL[g]} ($n$ = {len(s)})")
+                label=LABEL[g])
     ax.set_xlim(ORIGIN, 2026)
     ax.set_xticks(range(2012, 2027, 2))
     ax.set_ylim(0.5, 1.01)   # axis starts at 0.5; noted in the caption

@@ -112,6 +112,8 @@ def figsize(width_fraction: float = 1.0, aspect: float = 0.62):
 # Muted palette for the five score groups (0, 1, 2, 3, not scored); solid lines, groups told apart by colour.
 PALETTE = ["#2b2b2b", "#4f6d8f", "#7a9a6a", "#c49a4a", "#8c3b3b"]
 LINESTYLES = ["-", "-", "-", "-", "-"]
+# Colours by 2011 score (Figures 5.1 and 5.3): 0 red, 1 orange, 2 blue, 3 green, not scored grey.
+SCORE_COLORS = {"0": "#c0392b", "1": "#e08a1e", "2": "#2e6da4", "3": "#3a8f4b", "not scored": "#9a9a9a"}
 
 
 def save_figure(fig, name: str, folder=None, png: bool = True) -> None:

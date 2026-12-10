@@ -3,7 +3,7 @@
 Redraws the analysis notebook's figure (Untitled9.ipynb, cells 13-20 and 34)
 with src/thesis_style.py (Latin Modern Roman, muted palette, solid lines, no title).
 
-Input   data/intermediate/termination_dataset_v35.csv
+Input   data/intermediate/termination_dataset_v36.csv
 Output  figures/fig5_1_survival_by_score.pdf (+ .png)
 Requires the Latin Modern fonts (apt-get install fonts-lmodern); check with
 `pdffonts figures/fig5_1_survival_by_score.pdf` (LMRoman10-Regular embedded).
@@ -29,7 +29,7 @@ ORIGIN = 2011
 
 def main():
     use_thesis_style()
-    d = pd.read_csv(INTERMEDIATE / "termination_dataset_v35.csv", dtype={"code": str, "score": str})
+    d = pd.read_csv(INTERMEDIATE / "termination_dataset_v36.csv", dtype={"code": str, "score": str})
     d["group"] = d["group"].astype(str)
     fig, ax = plt.subplots(figsize=figsize(1.0))
     for g, col, ls in zip(ORDER, PALETTE, LINESTYLES):

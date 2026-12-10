@@ -6,7 +6,7 @@ handles tied event times with Efron's method (the data are annual, so almost
 all event times are tied). Standard errors are the model-based ones.
 
 Inputs
-    data/intermediate/termination_dataset_v35.csv   (1_data/1_2_panel_2009_2026/)
+    data/intermediate/termination_dataset_v36.csv   (1_data/1_2_panel_2009_2026/)
     data/intermediate/guillaume_all.csv             (1_data/1_1_evaluation_2011/): beneficiaries,
                                                     cost in 2011, tax concerned
     data/intermediate/vm_2009_2019.parquet          (1_data/1_2_panel_2009_2026/): year of creation
@@ -101,7 +101,7 @@ def ph_tests(data, cols, label):
 
 
 def main():
-    d = pd.read_csv(INTERMEDIATE / "termination_dataset_v35.csv", dtype={"code": str, "score": str})
+    d = pd.read_csv(INTERMEDIATE / "termination_dataset_v36.csv", dtype={"code": str, "score": str})
     d["code"] = d["code"].str.zfill(6)
     d["group"] = d["group"].astype(str)
     sc = d[d["group"].isin(ORDER[:4])].copy()
@@ -123,7 +123,7 @@ def main():
     c = with_controls(sc)
     rows = [cox_row(sc, ["score_num"], "main (score per point)"),
             cox_row(c, ["score_num"] + CONTROLS, "with controls"),
-            cox_row(sc[sc["sched_end_2011"] == 0], ["score_num"], "without closures scheduled in 2011"),
+            cox_row(sc[sc["pre_report_end"] == 0], ["score_num"], "without endings decided before June 2011"),
             cox_row(early, ["score_num"], "period 2011-2014"),
             cox_row(late, ["score_num"], "period 2015-2026")]
     C = pd.DataFrame(rows)

@@ -1,0 +1,9 @@
+group,measures,censored_exits,share
+0,95,5,0.053
+1,81,1,0.012
+2,42,0,0.0
+3,60,4,0.067
+not scored,101,6,0.059
+scores 0-1,176,6,0.034
+scores 2-3,102,4,0.039
+all,379,16,0.042

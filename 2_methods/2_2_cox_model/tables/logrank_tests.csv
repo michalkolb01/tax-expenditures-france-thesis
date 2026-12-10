@@ -1,0 +1,4 @@
+test,chi2,df,p
+4 score groups,9.98,3,0.0188
+0-1 vs 2-3,9.58,1,0.002
+5 groups incl. not scored,9.97,4,0.0409

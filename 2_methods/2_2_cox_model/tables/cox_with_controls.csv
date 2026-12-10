@@ -1,7 +1,7 @@
 covariate,exp(coef),exp(coef) lower 95%,exp(coef) upper 95%,p
-score_num,0.786,0.653,0.946,0.011
-households,0.84,0.545,1.294,0.428
-log_cost,0.902,0.786,1.036,0.144
-no_cost_estimate,1.189,0.644,2.195,0.581
-age,0.99,0.98,1.0,0.052
-income_tax,1.253,0.821,1.912,0.295
+score_num,0.777,0.644,0.936,0.008
+households,0.819,0.53,1.265,0.367
+log_cost,0.905,0.789,1.039,0.156
+no_cost_estimate,1.162,0.628,2.151,0.632
+age,0.99,0.98,1.001,0.068
+income_tax,1.227,0.802,1.877,0.346

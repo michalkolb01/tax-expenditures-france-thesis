@@ -1,0 +1,10 @@
+model,term,chi2,df,p
+main,score_num,0.08,1,0.778
+main,GLOBAL,0.08,1,0.778
+with controls,score_num,0.079,1,0.778
+with controls,households,1.596,1,0.206
+with controls,log_cost,0.636,1,0.425
+with controls,no_cost_estimate,0.15,1,0.698
+with controls,age,0.046,1,0.831
+with controls,income_tax,0.91,1,0.34
+with controls,GLOBAL,5.893,6,0.435

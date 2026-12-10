@@ -4,7 +4,7 @@ Taken from the analysis notebook (Untitled9.ipynb, cells 31 and 34) on the
 frozen v3.5 dataset.
 
 Input
-    data/intermediate/termination_dataset_v35.csv
+    data/intermediate/termination_dataset_v36.csv
         built by 1_data/1_2_panel_2009_2026/03_build_termination_v35.py: one row
         per measure open in 2011 (379), with score group, event (terminated by
         2026), event_year, duration from 2011, mechanism, basis, sched_end_2011.
@@ -47,7 +47,7 @@ def route(mechanism):
 
 
 def load():
-    d = pd.read_csv(INTERMEDIATE / "termination_dataset_v35.csv", dtype={"code": str, "score": str})
+    d = pd.read_csv(INTERMEDIATE / "termination_dataset_v36.csv", dtype={"code": str, "score": str})
     d["code"] = d["code"].str.zfill(6)
     d["group"] = d["group"].astype(str)
     d["route"] = d["mechanism"].where(d["event"] == 1).map(route)
@@ -71,7 +71,8 @@ def main():
     print("Route x basis:\n", rb.to_string(), "\n")
 
     sc = d[d["group"].isin(ORDER[:4])]
-    print("Scheduled closure in 2011 (scored):", int(sc["sched_end_2011"].sum()), "\n")
+    print("Scheduled closure in 2011 (scored):", int(sc["sched_end_2011"].sum()))
+    print("Ended on a date decided before June 2011 (scored):", int(sc["pre_report_end"].sum()), "\n")
 
     km = []
     for g in ORDER:

@@ -1,0 +1,26 @@
+check,term,N,events,HR,CI_low,CI_high,p,note
+main,score_num,278,98,0.765,0.634,0.922,0.005,
+controls,score_num,278,98,0.777,0.644,0.936,0.0081,
+controls_tax,score_num,278,98,0.723,0.594,0.879,0.0011,"tax groups: tax_VAT, tax_corporate tax, tax_energy, tax_other, tax_registration, tax_wealth (ref. income tax)"
+categories,score_1,278,98,0.901,0.57,1.425,0.6569,reference: score 0
+categories,score_2,278,98,0.414,0.201,0.851,0.0166,reference: score 0
+categories,score_3,278,98,0.509,0.282,0.92,0.0254,reference: score 0
+grouped,score_23,278,98,0.492,0.31,0.779,0.0025,scores 2-3 vs 0-1
+grouped_controls,score_23,278,98,0.483,0.303,0.768,0.0021,"scores 2-3 vs 0-1, with controls"
+no_pre_report,score_num,264,84,0.764,0.624,0.934,0.0087,14 measures left out
+no_pre_report_controls,score_num,264,84,0.765,0.625,0.935,0.009,
+no_wealth,score_num,268,88,0.709,0.578,0.87,0.001,10 measures left out
+no_wealth_controls,score_num,268,88,0.693,0.563,0.854,0.0006,
+no_vat,score_num,250,97,0.798,0.664,0.96,0.0167,28 measures left out
+no_vat_controls,score_num,250,97,0.803,0.666,0.967,0.0207,
+cl_tax,score_num,278,98,0.765,0.635,0.921,0.0046,7 clusters
+cl_tax_controls,score_num,278,98,0.777,0.608,0.991,0.0424,7 clusters
+cl_family,score_num,278,98,0.765,0.614,0.953,0.017,41 clusters
+cl_family_controls,score_num,278,98,0.777,0.608,0.992,0.0428,41 clusters
+interaction,score_num,278,98,0.623,0.437,0.889,0.0092,score_num = 2011-2014; score_x_post = change from 2015
+interaction,score_x_post,278,98,1.345,0.884,2.047,0.1658,score_num = 2011-2014; score_x_post = change from 2015
+interaction,score from 2015 (combined),278,98,0.839,0.671,1.048,0.1215,
+period 2011-2014,score_num,278,34,0.623,0.437,0.889,0.0092,
+period 2015-2026,score_num,242,64,0.839,0.671,1.048,0.1215,
+no_frozen,score_num,278,94,0.756,0.624,0.916,0.0042,4 frozen endings censored
+discrete,score_num (odds ratio),278,98,0.76,0.62,0.932,0.0084,"3470 measure-years, year dummies, SE clustered by tax"

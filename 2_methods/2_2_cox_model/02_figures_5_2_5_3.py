@@ -7,7 +7,7 @@ titles - captions are set in LaTeX). Figure 5.1 is drawn in
 2_methods/2_1_survival_analysis/02_figure_5_1.py.
 
 Inputs
-    data/intermediate/termination_dataset_v35.csv
+    data/intermediate/termination_dataset_v36.csv
     tables/cox_with_controls.csv     (01_cox_models.py)
 Outputs (figures/, PDF for LaTeX + PNG preview)
     fig5_2_cox_hazard_ratios       Cox model with controls: hazard ratios and 95% CIs
@@ -80,7 +80,7 @@ def fig5_3(d):
 
 def main():
     use_thesis_style()
-    d = pd.read_csv(INTERMEDIATE / "termination_dataset_v35.csv", dtype={"code": str, "score": str})
+    d = pd.read_csv(INTERMEDIATE / "termination_dataset_v36.csv", dtype={"code": str, "score": str})
     d["group"] = d["group"].astype(str)
     fig5_2()
     fig5_3(d)
